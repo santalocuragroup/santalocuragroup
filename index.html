@@ -312,7 +312,7 @@ footer { border-top: 1px solid rgba(255,214,0,0.08); padding: 4rem 2rem 2rem; }
 .footer-col li { margin-bottom: 0.5rem; }
 .footer-col a { font-size: 0.85rem; color: var(--text-mid); transition: color 0.3s; }
 .footer-col a:hover { color: var(--yellow); }
-.footer-bottom { max-width: 1200px; margin: 3rem auto 0; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--text-dim); }
+.footer-bottom { max-width: 1200px; margin: 3rem auto 0; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.5rem; font-size: 0.75rem; color: var(--text-dim); }
 @media(max-width:768px) { .footer-grid{grid-template-columns:1fr 1fr} }
 @media(max-width:480px) { .footer-grid{grid-template-columns:1fr} }
 
@@ -565,6 +565,7 @@ main:focus { outline: none; }
   </div>
   <div class="footer-bottom">
     <span>© 2026 Santa Locura Group. Todos los derechos reservados.</span>
+    <span>Reservas, carta y TPV con <a href="https://raiohosteleria.com/" target="_blank" rel="noopener" style="color: var(--yellow);">RAÏO, software para restaurantes</a></span>
     <a href="#legal" onclick="navigate('legal', event)" style="color: var(--yellow);">Derecho de imagen</a>
   </div>
 </footer>
