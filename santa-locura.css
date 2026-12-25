@@ -90,7 +90,7 @@ body::after {
 }
 
 .hero {
-  position: relative; min-height: 100vh; min-height: 100svh; padding: 5.75rem 1rem 3.75rem;
+  position: relative; min-height: min(100vh, 64rem); min-height: min(100svh, 64rem); padding: 5.75rem 1rem 3.75rem;
   display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
 .hero-bg { position: absolute; inset: 0; background: var(--bg); }
@@ -103,26 +103,23 @@ body::after {
 .hero-content { position: relative; text-align: center; z-index: 2; width: 100%; }
 .hero-logo {
   width: clamp(150px, 30vh, 330px); width: clamp(150px, 30svh, 330px); height: auto; aspect-ratio: 1 / 1; object-fit: contain; margin: 0 auto 0.8rem;
-  animation: fadeInUp 0.8s ease-out both;
   filter: drop-shadow(0 0 40px rgba(255,214,0,0.15));
 }
 .hero-badge {
   display: inline-block; font-size: 0.7rem; letter-spacing: 4px;
   text-transform: uppercase; color: var(--yellow);
   border: 1px solid rgba(255,214,0,0.3); padding: 0.4rem 1.2rem;
-  margin-bottom: 1.1rem; animation: fadeInUp 0.8s ease-out both;
+  margin-bottom: 1.1rem;
 }
 .hero-tagline {
   font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 5rem);
   line-height: 1; letter-spacing: 3px; color: var(--text);
-  animation: fadeInUp 0.8s 0.2s ease-out both;
+  text-transform: uppercase;
 }
-.hero-tagline { text-transform: uppercase; }
 .hero-tagline .accent { color: var(--yellow); }
 .hero-sub {
   font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 300;
   color: var(--text); margin: 0.85rem auto 0; letter-spacing: 0.2px; line-height: 1.4; max-width: 42rem; text-wrap: balance;
-  animation: fadeInUp 0.8s 0.4s ease-out both;
 }
 .hero-cta-group {
   display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
@@ -147,7 +144,7 @@ body::after {
 .hero-scroll { position: absolute; bottom: 1.2rem; left: 50%; transform: translateX(-50%); animation: bounce 2s infinite; z-index: 2; }
 .hero-scroll span { display: block; width: 2px; height: 25px; background: linear-gradient(to bottom, var(--yellow), transparent); }
 @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(2px)} 50%{transform:translateX(-50%) translateY(15px)} }
-@keyframes fadeInUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeInUp { from{opacity:0.92;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
 
 section { padding: 6rem 2rem; }
 .section-tag { font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; color: var(--yellow); margin-bottom: 1rem; }
@@ -273,7 +270,7 @@ footer { border-top: 1px solid rgba(255,214,0,0.08); padding: 4rem 2rem 2rem; }
 }
 @media (max-width: 650px) {
   section, footer { padding-inline: 1.15rem; }
-  .hero { padding: 5.3rem 1rem 3rem; }
+  .hero { min-height: min(100vh, 48rem); min-height: min(100svh, 48rem); padding: 5.3rem 1rem 3rem; }
   .hero-logo { width: clamp(130px, 28vh, 220px); width: clamp(130px, 28svh, 220px); }
   .hero-badge { letter-spacing: 2.5px; font-size: 0.66rem; }
   .hero-tagline { font-size: clamp(1.86rem, 10.1vw, 3.4rem); letter-spacing: 1px; }
