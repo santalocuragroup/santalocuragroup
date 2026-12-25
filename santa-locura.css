@@ -230,8 +230,8 @@ section { padding: 6rem 2rem; }
 .contacto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; }
 .contacto-info-card { min-width: 0; overflow-wrap: anywhere; background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 2.5rem; }
 .contacto-info-card h2 { font-family: var(--font-display); font-size: 1.6rem; letter-spacing: 1px; margin-bottom: 1.5rem; color: var(--yellow); }
-.info-line { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.2rem; font-size: 0.95rem; color: var(--text-mid); }
-.info-line .il-icon { color: var(--yellow); font-size: 0.62rem; letter-spacing: 0.5px; text-transform: uppercase; font-weight: 700; flex-shrink: 0; width: 54px; }
+.info-line { display: flex; align-items: baseline; text-align: left; gap: 0.85rem; margin-bottom: 1.2rem; font-size: 0.95rem; color: var(--text-mid); }
+.info-line .il-icon { color: var(--yellow); font-size: 0.66rem; letter-spacing: 0.5px; text-transform: uppercase; font-weight: 700; flex: 0 0 4.5rem; white-space: nowrap; }
 .horario-table { width: 100%; margin-top: 1rem; }
 .horario-row { display: flex; gap: 0.7rem; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 0.9rem; }
 .horario-row .day { color: var(--text); font-weight: 500; }
@@ -282,7 +282,7 @@ footer { border-top: 1px solid rgba(255,214,0,0.08); padding: 4rem 2rem 2rem; }
   .btn { padding: 0.85rem 1rem; letter-spacing: 1.1px; }
   .diagonal-banner { padding: 4rem 1rem; }
   .legal-content, .contacto-info-card { padding: 1.15rem; }
-  .info-line { text-align: left; gap: 0.5rem; }
+  .info-line { gap: 0.5rem; }
   .horario-row .hours { text-align: right; }
   .social-link { padding-inline: 0.8rem; }
   .carta-photo-grid { gap: 0.55rem; }
@@ -291,6 +291,10 @@ footer { border-top: 1px solid rgba(255,214,0,0.08); padding: 4rem 2rem 2rem; }
   .cpg-label h2 { font-size: 1.08rem; }
   .cpg-label p { font-size: 0.8rem; }
   .photo-gallery { padding: 0; }
+}
+@media (max-width: 420px) {
+  .info-line { flex-direction: column; gap: 0.2rem; }
+  .info-line .il-icon { flex-basis: auto; }
 }
 @media (max-width: 370px) {
   .hero-cta-group .btn { font-size: 0.74rem; padding-inline: 0.7rem; }
