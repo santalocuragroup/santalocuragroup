@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ page.title | escape }}</title>
+<meta name="description" content="{{ page.description | escape }}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://santalocuragroup.com{{ page.url }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Santa Locura">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:url" content="https://santalocuragroup.com{{ page.url }}">
+<meta property="og:image" content="https://santalocuragroup.com/burger1.jpg">
+<meta property="og:image:alt" content="Hamburguesa frente al rótulo de Santa Locura en Viladecans">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page.title | escape }}">
+<meta name="twitter:description" content="{{ page.description | escape }}">
+<meta name="twitter:image" content="https://santalocuragroup.com/burger1.jpg">
+<link rel="icon" href="/logo_nobg.png">
+<link rel="stylesheet" href="/santa-locura.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+{% if page.url == '/' %}
+{% include restaurante.html %}
+<script>
+// Los enlaces compartidos antes de separar las páginas usaban pestañas con #.
+const antiguas = new Map([
+  ['#carta', '/carta/'], ['#contacto', '/contacto/'], ['#about', '/sobre-nosotros/'],
+  ['#franquicia', '/franquicia/'], ['#legal', '/legal/'], ['#home', '/']
+]);
+function abrirEnlaceAntiguo() {
+  const ruta = antiguas.get(location.hash);
+  if (ruta) location.replace(ruta + location.search);
+}
+abrirEnlaceAntiguo();
+window.addEventListener('hashchange', abrirEnlaceAntiguo);
+</script>
+{% endif %}
+<script src="/navegacion.js" defer></script>
+</head>
+<body>
+
+<nav class="navbar" aria-label="Navegación principal">
+  <a class="nav-logo" href="/" aria-label="Santa Locura, inicio">
+    <img src="/logo_nobg.png" width="44" height="44" alt="Santa Locura">
+  </a>
+  <a href="https://app.raiohosteleria.com/reservar" target="_blank" rel="noopener noreferrer" class="nav-cta nav-mobile">Reservar</a>
+  <button type="button" class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="/"{% if page.url == '/' %} class="active" aria-current="page"{% endif %}>Inicio</a></li>
+    <li><a href="/carta/"{% if page.url == '/carta/' %} class="active" aria-current="page"{% endif %}>Carta</a></li>
+    <li><a href="/sobre-nosotros/"{% if page.url == '/sobre-nosotros/' %} class="active" aria-current="page"{% endif %}>Sobre nosotros</a></li>
+    <li><a href="/franquicia/"{% if page.url == '/franquicia/' %} class="active" aria-current="page"{% endif %}>Franquicia</a></li>
+    <li><a href="/contacto/"{% if page.url == '/contacto/' %} class="active" aria-current="page"{% endif %}>Contacto</a></li>
+    <li><a href="/legal/"{% if page.url == '/legal/' %} class="active" aria-current="page"{% endif %}>Legal</a></li>
+    <li><a href="https://app.raiohosteleria.com/reservar" target="_blank" rel="noopener noreferrer" class="nav-cta">Reservar</a></li>
+  </ul>
+</nav>
+
+<main id="contenido" tabindex="-1">
+{{ content }}
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="/logo.png" width="50" height="50" loading="lazy" alt="Santa Locura" class="f-logo">
+      <p>Ideas, acciones, locura. El restaurante donde comer es una experiencia y salir lleno es obligatorio.</p>
+    </div>
+    <div class="footer-col"><h4>PÁGINAS</h4><ul><li><a href="/">Inicio</a></li><li><a href="/carta/">Carta</a></li><li><a href="/sobre-nosotros/">Sobre nosotros</a></li><li><a href="/franquicia/">Franquicia</a></li></ul></div>
+    <div class="footer-col"><h4>CONTACTO</h4><ul><li><a href="tel:+34930380930">930 38 09 30</a></li><li><a href="mailto:santalocura2023@gmail.com">Email</a></li><li><a href="/contacto/">Horarios y ubicación</a></li><li><a href="https://app.raiohosteleria.com/reservar" target="_blank" rel="noopener noreferrer" class="footer-reserva">Reservar mesa</a></li></ul></div>
+    <div class="footer-col"><h4>REDES</h4><ul><li><a href="https://www.instagram.com/santalocura2023/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.tiktok.com/@santalocura2023" target="_blank" rel="noopener noreferrer">TikTok</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Santa Locura Group. Todos los derechos reservados.</span>
+    <span>Reservas, carta y TPV con <a href="https://raiohosteleria.com/" target="_blank" rel="noopener" style="color: var(--yellow);">RAÏO, software para restaurantes</a></span>
+    <a href="/legal/" style="color: var(--yellow);">Derecho de imagen</a>
+  </div>
+</footer>
+</body>
+</html>
